@@ -34,7 +34,14 @@ function result=solve(obj,o,method,maxIter)
     [zz,fval,flag,out]=fminunc(@evaluate,[0;0],opts);
     elapsed=toc(started);xx=x0+L*zz;[fv,gg]=AdaptiveDFP.valueGrad(obj,xx);
     assert(abs(fv-fval)<1e-12*max(1,abs(fval)));
-    if norm(gg)<=tol,status='gradient_tolerance';elseif out.iterations>=maxIter,status='iteration_limit';else,status='solver_stopped';end
+    if norm(gg)<=tol
+        status='gradient_tolerance';
+    elseif out.iterations>=maxIter
+        status='iteration_limit';
+    else
+        status='solver_stopped';
+        warning('DFP:EarlyStop','%s stopped early: %s',method,out.message);
+    end
     result.trace=array2table(trace(1:nr,:),'VariableNames',{'iteration','function_value','gradient_norm','x1','x2'});
     result.x=xx;result.output=out;
     assert(nr>0 && norm([trace(nr,4);trace(nr,5)]-xx)<1e-10);

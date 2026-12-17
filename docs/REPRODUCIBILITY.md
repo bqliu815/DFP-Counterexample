@@ -1,6 +1,22 @@
 # Reproducing Section 5
 
-Use the repository root as the working folder in MATLAB. The reference calculations used MATLAB R2025a in double precision with one computational thread. The finite interpolation requires Statistics and Machine Learning Toolbox. The two solver runs require Optimization Toolbox.
+Use the repository root as the working folder in MATLAB. The reference calculations used MATLAB R2025a Update 1 on Apple silicon in double precision with one computational thread. The finite interpolation requires Statistics and Machine Learning Toolbox. The two solver runs require Optimization Toolbox.
+
+## Inspect the recorded results
+
+Extract [DFP-Section5-data.zip](https://github.com/bqliu815/DFP-Counterexample/releases/download/section5-data-20261217/DFP-Section5-data.zip) into `results/`. The folder `results/DFP-Section5-data/` contains the original figures, the MATLAB data, CSV traces, two independent checks and a SHA-256 manifest. Open `Fig2.pdf` and `Fig3.pdf` for the exact figures used in the paper. The legend placement in the archived Figure 2 was adjusted after export.
+
+To redraw the plots while preserving the archived files, copy the three MAT files to a separate folder.
+
+```matlab
+recorded = fullfile(pwd, 'results', 'DFP-Section5-data');
+plots = fullfile(pwd, 'results', 'redraw');
+mkdir(plots);
+for name = {'geometry.mat', 'bfgs.mat', 'dfp.mat'}
+    copyfile(fullfile(recorded, name{1}), plots);
+end
+run_experiments('figures', plots);
+```
 
 ## Full experiment
 
@@ -31,7 +47,7 @@ The code checks the secant equation, the DFP update and positive definiteness. I
 
 ## Solver comparison
 
-For $H_0=LL^\top$, both calls to `fminunc` start at $z=0$ in coordinates $x=x_0+Lz$. The trace reports the gradient norm in the original coordinates. The stopping tolerance is $10^{-10}$ and the iteration limit is 5,000. Solver traces can vary across MATLAB releases and platforms.
+For $H_0=LL^\top$, both calls to `fminunc` start at $z=0$ in coordinates $x=x_0+Lz$. The trace reports the gradient norm in the original coordinates. The stopping tolerance is $10^{-10}$ and the iteration limit is 5,000. For the recorded runs, the output function stopped BFGS at the gradient tolerance and DFP at the iteration limit. MATLAB returns `exitflag = -1` in both cases. See the `status` field in the solver summaries for the stopping reason. Solver traces can vary across MATLAB releases and platforms.
 
 [adaptive_figures.m](../section5/adaptive_figures.m) uses the constructed DFP orbit for Figure 2 and the DFP solver trace for Figure 3. Both figures use the same BFGS run.
 
@@ -42,6 +58,18 @@ For $H_0=LL^\top$, both calls to `fminunc` start at $z=0$ in coordinates $x=x_0+
 | `dfp.csv`, `bfgs.csv` | Iteration, function value, gradient norm and both coordinates |
 | `dfp.mat`, `bfgs.mat`, `dfp.json`, `bfgs.json` | Solver traces and summaries |
 | `Fig2.pdf`, `Fig3.pdf`, `Fig2.png`, `Fig3.png` | Trajectories and gradient norms |
+
+## Verify the stored data
+
+The experiments and figures use MATLAB alone. The optional Python checks below verify the interpolation data and solver traces independently. Run them from the repository root after the full experiment. To check the archive instead, replace `results/section5` with a copy of the extracted folder. Each script writes its report under `checks/`.
+
+```sh
+python3 -m pip install numpy scipy h5py
+python3 section5/certify.py results/section5
+python3 section5/audit_matlab.py --data results/section5
+```
+
+For the archived interpolation points, `setup.json` gives a floating-point estimate of 0.820319 for the perturbation bound. The certificate verifies the separation of the disks and the upper bound $10.5 \times 0.07813 = 0.820365$ in exact arithmetic. The second script recovers the turning angles from the points, checks all 200,000 constructed steps against the strong Wolfe conditions and recomputes the objective values and gradient norms in the solver traces.
 
 ## Short checks
 

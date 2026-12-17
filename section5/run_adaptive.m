@@ -1,5 +1,6 @@
 function run_adaptive(outdir,stage)
-%RUN_ADAPTIVE Reproduce the finite counterpart of Section 2.
+%RUN_ADAPTIVE Generate the Section 5 data from the recurrence in Section 2.
+% SPDX-License-Identifier: MIT
 %   run_adaptive('results') or run_adaptive('results','geometry') etc.
 %   Each full run uses a new output directory or an empty data directory.
 if nargin<1, outdir=fullfile(fileparts(mfilename('fullpath')),'results'); end
@@ -8,7 +9,7 @@ assert(ismember(string(stage),["geometry","solvers","figures","all","smoke"]));
 if ~isfolder(outdir), mkdir(outdir); end
 [ok,att]=fileattrib(outdir); assert(ok); outdir=att.Name;
 fn=@(name)fullfile(outdir,name);
-J=100000; tau0=32^(-2); fraction=0.40;
+J=100000; tau0=2^(-10); fraction=0.40;
 if strcmp(stage,'smoke')
     small=adaptive_orbit(200,tau0);
     obj=AdaptiveDFP.finite(small,fraction);
@@ -21,11 +22,13 @@ if strcmp(stage,'smoke')
     return
 end
 if ismember(string(stage),["geometry","all"])
-    assert(~isfile(fn('setup.json')) && ~isfile(fn('dfp.json')),'Use a fresh results directory.');
+    files={'setup.json','geometry.mat','dfp.mat','bfgs.mat','matched_finite.mat'};
+    assert(~any(isfile(fullfile(outdir,files))), ...
+        'Use a fresh directory or select a single stage to reuse saved data.');
     fprintf('MATLAB %s, %s, %d computational thread(s)\n',version,computer,maxNumCompThreads);
     small=adaptive_orbit(5,tau0);
     assert(small.summary.passed==10);
-    fprintf('First-cycle check passed. Generating %d cycles.\n',J);
+    fprintf('Five-cycle check passed. Generating %d cycles.\n',J);
     tic; geometry=adaptive_orbit(J,tau0); seconds=toc;
     assert(isequal(small.tau,geometry.tau(1:6)));
     disp(geometry.summary);
