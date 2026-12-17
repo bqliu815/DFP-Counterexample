@@ -1,66 +1,57 @@
 # Reproducing Section 5
 
-## Use the recorded data
+Use the repository root as the working folder in MATLAB. The reference calculations used MATLAB R2025a in double precision with one computational thread. The finite interpolation requires Statistics and Machine Learning Toolbox. The two solver runs require Optimization Toolbox.
 
-Extract the ZIP into a directory of your choice. It contains the prescribed orbit, the interpolation data, the two solver traces, the Hessian certificate, and the figures. [Download the Section 5 data](https://github.com/bqliu815/DFP-Counterexample/releases/download/section6-matched-data/DFP-Section6-data.zip)
-
-To redraw the figures, start MATLAB in the repository root and point it to the directory that contains `geometry.mat`, `bfgs.mat`, and `dfp.mat`. For example, if you extracted the archive into `results/recorded`, run:
+## Full experiment
 
 ```matlab
-dataDir = fullfile(pwd, 'results', 'recorded');
-run_experiments('figures', dataDir);
+outDir = run_experiments('paper');
 ```
 
-This writes `Fig2.pdf` (trajectories) and `Fig3.pdf` (gradient norms), with PNG copies, in the selected directory. Figure 1 in the manuscript is a geometric schematic. To inspect the traces directly, open `bfgs.csv` and `dfp.csv`. Each row gives the iteration, objective value, original-coordinate gradient norm, and two coordinates.
+The default directory is `results/section5`. Use a fresh directory for each full run. For example, `run_experiments('paper', fullfile(pwd,'results','run2'))` leaves the first run intact. The entry point restores the MATLAB search path and computational thread setting on exit.
 
-## Repeat the experiment from scratch
-
-The reference environment is MATLAB R2025a in double precision with a single computational thread. Running the solvers requires Optimization Toolbox and Statistics and Machine Learning Toolbox. The exact certificate uses Python 3 with NumPy and h5py. From the repository root:
-
-```sh
-python3 -m pip install numpy h5py
-matlab -singleCompThread -batch "run_experiments('paper', fullfile(pwd,'results','section6'))"
-```
-
-The `paper` and `all` modes each generate the data, certificate, and both figures. The default output directory is `results/section6/`. Use a fresh output directory for an independent run. The same entry point also accepts `test` for the MATLAB tests and `smoke` for a short example.
-
-### Figure 2. Prescribed DFP and MATLAB BFGS
-
-The numerical example uses the family of Section 3. The Hessian Hölder exponent is $\beta=1/2$, the angular coefficients are $\bar\delta_{\mathrm E}=4\pi/9$ and $\bar\delta_{\mathrm O}=2\pi/9$, and $\nu_*=1.03\bar\delta_{\mathrm O}$. Starting at $j_0=32^3$, the code uses the integrated angular increments in (82) over 100,000 two-step cycles and reconstructs the preceding radii from their ratios with the terminal radius fixed to one. The resulting 200,000 prescribed steps pass the strong Wolfe checks with parameters $(1/4,3/4)$ and tolerance $10^{-12}$. The concrete analytic example in Theorem 4 uses $(1/4,1/2)$.
-
-The objective interpolates all 200,001 sites before either solver runs. Its baseline is $\|x\|^2/2$. At site $x_k$, the gradient correction is $(\zeta_k-1)x_k$, supported in a disk whose radius is 0.24 times the nearest-neighbor distance. Figure 2(a) shows the prescribed orbit and Figure 2(b) shows the accepted BFGS iterates on that objective. The dashed circle in each panel has radius one.
-
-### Figure 3. MATLAB gradient norms
-
-Both solvers start from the prescribed $x_0$ and $H_0$. In the coordinates $x=x_0+Lz$ with $LL^T=H_0$, identity initialization at $z=0$ realizes this choice of $H_0$. Each call to `fminunc` uses the quasi-Newton algorithm, analytic gradients, its native line search and safeguards, and `HessUpdate` set to `dfp` or `bfgs`. The iteration limit is 5,000, the evaluation budget is 100,000, and the gradient stopping tolerance is $10^{-10}$ in the original coordinates. Figure 3 reuses the BFGS trace from Figure 2(b).
-
-| Update | Accepted steps in the reference run | Final original-coordinate gradient norm |
-| --- | ---: | ---: |
-| BFGS | 23 | $5.39\times10^{-12}$ |
-| DFP | 5,000 | $1.10818$ |
-
-Solver histories may vary with MATLAB release and floating-point behavior. The recorded output files allow comparison at each accepted iterate.
-
-### Hessian certificate
-
-`matched_finite.mat` stores the two site coordinates, two gradient-correction components, and the support radius in each row of `fixedData`. The certificate treats these binary64 entries as exact dyadic rationals. It checks disjointness of the closed support disks using integer squared distances and combines the correction-to-radius bound with an analytic cutoff bound. The resulting global Hessian eigenvalue interval in the original coordinates is $[1937/12500,23063/12500]=[0.15496,1.84504]$.
-
-The `hessian_band` in the solver summaries is the coarser estimate from objective construction. The paper reports the bound in `certificate.json`.
-
-To recompute this certificate for the recorded objective, start MATLAB at the repository root, with the Python dependencies installed, and use the same extracted data directory as above:
+To run the three stages separately, use a single output directory.
 
 ```matlab
-run_experiments('certify', dataDir);
+outDir = fullfile(pwd, 'results', 'staged');
+run_experiments('geometry', outDir);
+run_experiments('solvers', outDir);
+run_experiments('figures', outDir);
 ```
 
-To run the same check directly in a shell from the repository root:
+The last command redraws the plots from `geometry.mat`, `bfgs.mat` and `dfp.mat` without rerunning either solver.
 
-```sh
-python3 polar/certify_section6.py results/recorded/matched_finite.mat
+## Construction and checks
+
+[adaptive_orbit.m](../section5/adaptive_orbit.m) starts with $\tau_0=2^{-10}$ and follows Section 2 for $J=100{,}000$ cycles. For cycle $j$, the angles are $\delta_{2j}=h_{2j}-\tau_j/3$ and $\delta_{2j+1}=\tau_j$. The gradient factors are $\zeta_{2j}=1$ and $\zeta_{2j+1}=\exp(-\tau_j^{3/2})$. The second DFP update determines $\tau_{j+1}$. The terminal radius is normalized to one.
+
+The code checks the secant equation, the DFP update and positive definiteness. It checks the strong Wolfe conditions with $(1/4,1/2)$ using both the recurrence and the reconstructed endpoints. In the MATLAB arrays row $k+1$ corresponds to iterate $k$.
+
+[AdaptiveDFP.m](../section5/AdaptiveDFP.m) constructs a single finite objective before either solver runs. At each point the correction radius is 0.40 times the nearest-neighbor distance. The code checks a numerical bound on the Hessian perturbation, interpolation at selected sites and directional derivatives in the transition regions.
+
+## Solver comparison
+
+For $H_0=LL^\top$, both calls to `fminunc` start at $z=0$ in coordinates $x=x_0+Lz$. The trace reports the gradient norm in the original coordinates. The stopping tolerance is $10^{-10}$ and the iteration limit is 5,000. Solver traces can vary across MATLAB releases and platforms.
+
+[adaptive_figures.m](../section5/adaptive_figures.m) uses the constructed DFP orbit for Figure 2 and the DFP solver trace for Figure 3. Both figures use the same BFGS run.
+
+| Output | Contents |
+| --- | --- |
+| `geometry.mat`, `geometry.json`, `cycles.csv` | Orbit, checks and selected cycle statistics |
+| `matched_finite.mat`, `setup.json`, `versions.txt` | Sites, correction vectors, radii, initial conditions and environment |
+| `dfp.csv`, `bfgs.csv` | Iteration, function value, gradient norm and both coordinates |
+| `dfp.mat`, `bfgs.mat`, `dfp.json`, `bfgs.json` | Solver traces and summaries |
+| `Fig2.pdf`, `Fig3.pdf`, `Fig2.png`, `Fig3.png` | Trajectories and gradient norms |
+
+## Short checks
+
+```matlab
+run_experiments('smoke');
+run_experiments('test');
 ```
 
-The script writes `certificate.json` beside the MAT file. Use `--output PATH` for a different destination. To choose the Python interpreter used by the MATLAB entry point, set the `PYTHON` environment variable to its executable path.
+The short example runs 200 cycles and a BFGS solve. The tests cover the recurrence, endpoint Wolfe conditions, interpolation, derivatives and earlier experiments. To inspect just the recurrence without toolboxes, use `addpath('section5')` followed by `o = adaptive_orbit(12, 2^-10)`.
 
-## Earlier experiments
+## Previous experiments
 
-`run_experiments('legacy', outDir)` retains the earlier batch, including solver comparisons using 8,005 sites at starting indices $200^3$ and $400^3$. Use a separate output directory for those runs and their figure numbering. The optional `scales` and `wolfe` modes reproduce the earlier exponent and Wolfe-parameter diagnostics. The legacy symbolic certificate uses Symbolic Math Toolbox.
+The [archived data](https://github.com/bqliu815/DFP-Counterexample/releases/tag/section6-matched-data) correspond to the [previous code and instructions](https://github.com/bqliu815/DFP-Counterexample/blob/94531be14746baa2423d7fc18af53197e7ed108c/docs/REPRODUCIBILITY.md). Their parameters and file layout differ from those used here. The modes `previous`, `previous-figures` and `previous-certify` run that protocol, redraw its figures and check its certificate, respectively. Modes `legacy`, `legacy-figures`, `legacy-certify`, `wolfe` and `scales` still call the original routines under [polar](../polar).
