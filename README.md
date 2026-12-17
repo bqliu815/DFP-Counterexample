@@ -25,7 +25,7 @@ This generates the data and exports Figures 2 and 3 as PDF and PNG files in `res
 | DFP | 5,000 | 1.070916 |
 | BFGS | 24 | 1.12 × 10⁻¹² |
 
-![Gradient norms of DFP and BFGS on the same finite interpolant](docs/assets/section5-gradient-norms.png)
+[![Gradient norms of DFP and BFGS on the same finite interpolant](docs/assets/section5-gradient-norms.png)](docs/assets/section5-gradient-norms.pdf)
 
 The finite experiment illustrates slow progress over a fixed iteration budget. The nonconvergence result concerns the infinite construction proved in the manuscript.
 

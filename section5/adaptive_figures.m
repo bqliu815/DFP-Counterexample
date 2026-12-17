@@ -120,7 +120,7 @@ function adaptive_figures(figDir)
     ax.XTickLabelRotation = 0;
     ax.YTickLabel = compose('$10^{%d}$', -12:2:0);
     xlabel(ax, 'Iteration $k$', 'FontSize', 10);
-    ylabel(ax, '$\|g_k\|_2$', 'FontSize', 10, 'Interpreter', 'latex');
+    ylabel(ax, '$\|g_k\|$', 'FontSize', 10, 'Interpreter', 'latex');
     lg = legend(ax, 'Location', 'east', 'FontSize', 9, 'Box', 'on');
     set(lg, 'Color', 'w', 'TextColor', 'k', 'EdgeColor', [.3, .3, .3]);
     grid(ax, 'on');

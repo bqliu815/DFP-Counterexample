@@ -4,7 +4,7 @@ Use the repository root as the working folder in MATLAB. The reference calculati
 
 ## Inspect the recorded results
 
-Extract [DFP-Section5-data.zip](https://github.com/bqliu815/DFP-Counterexample/releases/download/section5-data-20261217/DFP-Section5-data.zip) into `results/`. The folder `results/DFP-Section5-data/` contains the original figures, the MATLAB data, CSV traces, two independent checks and a SHA-256 manifest. Open `Fig2.pdf` and `Fig3.pdf` for the exact figures used in the paper. The legend placement in the archived Figure 2 was adjusted after export.
+Extract [DFP-Section5-data.zip](https://github.com/bqliu815/DFP-Counterexample/releases/download/section5-data-20261217/DFP-Section5-data.zip) into `results/`. The folder `results/DFP-Section5-data/` contains the original figures, the MATLAB data, CSV traces, two independent checks and a SHA-256 manifest. The archived Figure 2 includes the legend adjustment made after export. The [current Figure 3](assets/section5-gradient-norms.pdf) uses the same data and curves as the archived figure. Its vertical axis reads $\lVert g_k\rVert$ to match the manuscript’s notation for the Euclidean norm.
 
 To redraw the plots while preserving the archived files, copy the three MAT files to a separate folder.
 
