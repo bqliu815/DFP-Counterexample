@@ -2,7 +2,7 @@
 
 **Benqi Liu, Zichen Wang, Zaiwen Wen, Yaxiang Yuan, and Liwei Zhang**
 
-[Paper (arXiv)](https://arxiv.org/abs/2608.21708) · [MATLAB code](section5/) · [Lean 4 formalization](https://github.com/optpku/ReasBook/tree/v4.32.0/ReasBook/Papers/DFP-Counterexample/) · [Interactive theorem map](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp_wolfe_local/?view=paper)
+[Paper (arXiv)](https://arxiv.org/abs/2608.21708) · [MATLAB code](section5/) · [Lean 4 formalization](https://github.com/optpku/ReasBook/tree/v4.32.0/ReasBook/Papers/DFP-Counterexample/) · [Interactive theorem map](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp-counterexample/?view=paper)
 
 Powell proved that BFGS converges globally on uniformly convex $C^2$ objectives under the weak Wolfe conditions. Does the same hold for the classical Davidon–Fletcher–Powell (DFP) method?
 
@@ -54,11 +54,11 @@ For this finite interpolant, Theorem 2 guarantees convergence of classical DFP i
 | Theorem 1. Counterexample under the strong Wolfe conditions | [strongWolfeCounterexample](https://github.com/optpku/ReasBook/blob/v4.32.0/ReasBook/Papers/DFP-Counterexample/DFPWolfe/AdaptivePolar/Counterexample.lean#L437-L446) |
 | Theorem 2. Global convergence in two dimensions under the weak Wolfe conditions | [planarConvergenceOfStrongConvex](https://github.com/optpku/ReasBook/blob/v4.32.0/ReasBook/Papers/DFP-Counterexample/DFPWolfe/AdaptivePolar/Convergence/Planar.lean#L497-L514) |
 
-Click the diagram to open the [interactive theorem map](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp_wolfe_local/?view=paper). An arrow $A \to B$ means that the proof of $B$ uses $A$ or adapts its proof.
+Click the diagram to open the [interactive theorem map](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp-counterexample/?view=paper). An arrow $A \to B$ means that the proof of $B$ uses $A$ or adapts its proof.
 
-[![Theorem dependencies for the DFP counterexample and the two-dimensional convergence theorem](docs/assets/dfp_theorem_map_adaptive.png)](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp_wolfe_local/?view=paper)
+[![Theorem dependencies for the DFP counterexample and the two-dimensional convergence theorem](docs/assets/dfp_theorem_map_adaptive.png)](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp-counterexample/?view=paper)
 
-For example, select [Lemma 4](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp_wolfe_local/?view=paper#lemma-4) to compare the matrix estimates in the paper with their Lean proof.
+For example, select [Lemma 4](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp-counterexample/?view=paper#lemma-4) to compare the matrix estimates in the paper with their Lean proof.
 
 With the dependencies installed, run the following command from the Lean project directory (`ReasBook/` inside the ReasBook repository).
 

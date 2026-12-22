@@ -15,9 +15,9 @@ The revised Theorem 1 ranges over all Hölder exponents $0<\beta<1$ and all stan
 | Lemma 7: secant degeneration | [Statement and proof](https://github.com/optpku/ReasBook/blob/f40e785158f79d8f0e645890825b840af912e327/ReasBook/Papers/DFP_wolfe_local/DFPWolfe/V21/SecantDegeneration.lean#L49) |
 | Earlier center-manifold analysis | [Statement and proof](https://github.com/optpku/ReasBook/blob/f40e785158f79d8f0e645890825b840af912e327/ReasBook/Papers/DFP_wolfe_local/DFPWolfe/V21/CenterManifold.lean#L2068) |
 
-Click the theorem map to open the interactive paper view.
+The diagram below uses the earlier numbering. Click it to open the interactive map for the current paper, or see the [current Lean source](https://github.com/optpku/ReasBook/tree/v4.32.0/ReasBook/Papers/DFP-Counterexample/).
 
-[![Theorem dependency map for the DFP paper](assets/dfp_theorem_map.png)](https://optpku.github.io/ReasBook/theorem-maps/papers/dfp_wolfe_local/?view=paper)
+[![Theorem dependency map for the DFP paper](assets/dfp_theorem_map.png)](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp-counterexample/?view=paper)
 
 The walkthrough compares the earlier Theorem 1 with its Lean statement and follows the strong Wolfe definitions in ReasLab. [Video walkthrough](https://github.com/user-attachments/assets/05377f12-3f84-4915-98bf-e1aa71c52507) · [ReasLab project](https://reaslab.io/share/fqxVBj9GRaqFajkYxVtyXQR1210a9.MTc.YWxs)
 
