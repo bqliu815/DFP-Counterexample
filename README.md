@@ -2,6 +2,12 @@
 
 MATLAB code and data for *A counterexample to global convergence of classical DFP under the standard strong Wolfe conditions*, by Benqi Liu, Zichen Wang, Zaiwen Wen, Yaxiang Yuan, and Liwei Zhang. [Preprint](https://arxiv.org/abs/2608.21708)
 
+## Lean 4 formalization
+
+[Lean source code](https://github.com/optpku/ReasBook/tree/v4.32.0/ReasBook/Papers/DFP_wolfe_local/) · [Interactive theorem map](https://optpku.github.io/ReasBook/versions/v4.32.0/theorem-maps/papers/dfp_wolfe_local/?view=paper)
+
+The Lean 4 formalization covers all nine numbered results in the revised manuscript. The theorem map links each result to its Lean statement and proof.
+
 ## Section 5 of the revised manuscript
 
 [Recorded data and figures](https://github.com/bqliu815/DFP-Counterexample/releases/download/section5-data-20261217/DFP-Section5-data.zip) · [Release notes and checksum](https://github.com/bqliu815/DFP-Counterexample/releases/tag/section5-data-20261217) · [Reproduction guide](docs/REPRODUCIBILITY.md)
@@ -29,12 +35,12 @@ This generates the data and exports Figures 2 and 3 as PDF and PNG files in `res
 
 The finite experiment illustrates slow progress over a fixed iteration budget. The nonconvergence result concerns the infinite construction proved in the manuscript.
 
-## Earlier experiments
+## Earlier versions
 
 The first arXiv version and the [earlier data release](https://github.com/bqliu815/DFP-Counterexample/releases/tag/section6-matched-data) use different turning rules from the current experiment. The [previous reproduction guide](https://github.com/bqliu815/DFP-Counterexample/blob/94531be14746baa2423d7fc18af53197e7ed108c/docs/REPRODUCIBILITY.md) and [previous figures](https://github.com/bqliu815/DFP-Counterexample/blob/94531be14746baa2423d7fc18af53197e7ed108c/README.md) remain available. Run `run_experiments('previous')` for the earlier matched experiment.
 
-## Formal verification and citation
+For the previous formalization, see the [archived Lean code and walkthrough](docs/FORMAL_VERIFICATION.md) and the [ReasLab project](https://reaslab.io/share/fqxVBj9GRaqFajkYxVtyXQR1210a9.MTc.YWxs).
 
-The pinned Lean snapshot covers an earlier polar counterexample and the planar convergence theorem (Theorem 2 in the revision). The theorem map and walkthrough retain the numbering of the earlier manuscript. [Formalization and theorem map](docs/FORMAL_VERIFICATION.md) · [ReasLab project](https://reaslab.io/share/fqxVBj9GRaqFajkYxVtyXQR1210a9.MTc.YWxs)
+## Citation and license
 
 [Citation metadata](CITATION.cff) · [MIT License](LICENSE) · [Contact Benqi Liu](mailto:bqliu@pku.edu.cn)
