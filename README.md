@@ -47,8 +47,6 @@ For this finite interpolant, Theorem 2 guarantees convergence of classical DFP i
 
 ## Formal verification
 
-[Zichen Wang](https://github.com/imathwy) contributed the [Lean 4 formalization](https://github.com/optpku/ReasBook/tree/v4.32.0/ReasBook/Papers/DFP-Counterexample/) in ReasBook `v4.32.0`.
-
 | Paper result | Lean statement and proof |
 | --- | --- |
 | Theorem 1. Counterexample under the strong Wolfe conditions | [strongWolfeCounterexample](https://github.com/optpku/ReasBook/blob/v4.32.0/ReasBook/Papers/DFP-Counterexample/DFPWolfe/AdaptivePolar/Counterexample.lean#L437-L446) |
