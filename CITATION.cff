@@ -24,8 +24,7 @@ keywords:
 - MATLAB
 preferred-citation:
   type: article
-  title: A counterexample to global convergence of classical DFP under the standard
-    strong Wolfe conditions
+  title: On the nonconvergence of the DFP method
   authors:
   - family-names: Liu
     given-names: Benqi
